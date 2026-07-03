@@ -26,7 +26,7 @@
         }
 
         body {
-            background-color: var(--bg-light);
+            background: linear-gradient(180deg, #f5f8ff 0%, #f8fafc 55%, #eef4ff 100%);
             color: var(--text-dark);
             min-height: 100vh;
             display: flex;
@@ -34,15 +34,87 @@
             overflow-x: hidden;
         }
 
+        .app-shell {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            max-width: 520px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 16px 24px;
+        }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin: 24px 0 16px;
+            padding: 18px 20px;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 24px 60px rgba(30, 50, 110, 0.08);
+            border: 1px solid rgba(59, 102, 245, 0.08);
+        }
+
+        .app-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-icon {
+            color: var(--primary-blue);
+            background: rgba(59, 102, 245, 0.12);
+            padding: 10px;
+            border-radius: 14px;
+        }
+
+        .app-brand-text h1 {
+            font-size: 18px;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .eyebrow {
+            margin: 0 0 4px;
+            font-size: 11px;
+            color: var(--primary-green);
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-weight: 700;
+        }
+
+        .header-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(46, 204, 113, 0.12);
+            color: var(--primary-green);
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
         .screen {
             flex: 1;
             display: none;
             flex-direction: column;
-            padding: 24px;
+            padding: 0;
             animation: fadeIn 0.25s ease-out;
-            max-width: 500px;
             width: 100%;
-            margin: 0 auto;
+            margin: 0;
         }
 
         .screen.active {
@@ -92,6 +164,21 @@
             gap: 10px;
             transition: background-color 0.2s, opacity 0.1s;
         }
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 14px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background-color 0.2s, opacity 0.1s, transform 0.2s;
+        }
+        .btn:hover { transform: translateY(-1px); }
         .btn:active { opacity: 0.85; }
         .btn-primary { background: var(--primary-blue); color: white; }
         .btn-success { background: var(--primary-green); color: white; }
@@ -110,13 +197,13 @@
         .brand-section p { color: var(--text-muted); font-size: 15px; margin-top: 6px; }
 
         .scan-card {
-            background: var(--card-bg);
+            background: linear-gradient(180deg, #ffffff 0%, #f1f6ff 100%);
             border-radius: 24px;
             padding: 36px 24px;
-            margin: 40px 0;
+            margin: 32px 0 24px;
             text-align: center;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-            border: 1px solid var(--border-color);
+            box-shadow: 0 22px 60px rgba(71, 103, 255, 0.08);
+            border: 1px solid rgba(59, 102, 245, 0.12);
         }
         .radial-progress {
             width: 130px;
@@ -271,8 +358,23 @@
     <!-- Hidden element for processing photos -->
     <canvas id="capture-canvas"></canvas>
 
-    <!-- 1. SCAN SCREEN -->
-    <div id="screen-scan" class="screen active">
+    <div class="app-shell">
+        <header class="app-header">
+            <div class="app-brand">
+                <i data-lucide="shield-check" class="header-icon" size="24"></i>
+                <div class="app-brand-text">
+                    <p class="eyebrow">Secure Delivery</p>
+                    <h1>SpyNet Defender++</h1>
+                </div>
+            </div>
+            <div class="header-meta">
+                <span class="status-badge">Live</span>
+                <span>Smart capture workflow</span>
+            </div>
+        </header>
+
+        <!-- 1. SCAN SCREEN -->
+        <div id="screen-scan" class="screen active">
         <div class="brand-section">
             <i data-lucide="shield-alert" class="logo-shield" size="54"></i>
             <h1>SpyNet Defender++</h1>
@@ -358,6 +460,8 @@
         <button class="btn btn-success" style="margin-top: 32px; margin-bottom: 8px;" onclick="navigateTo('screen-scan')">
             <i data-lucide="send" size="20"></i> OK
             </button>
+    </div>
+
     </div>
 
     <script>
